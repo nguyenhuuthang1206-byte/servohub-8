@@ -152,7 +152,12 @@ export function initCadViewer(containerId, config) {
           const c = box.getCenter(new THREE.Vector3());
           root.position.set(-c.x, -box.min.y, -c.z);
           const span = Math.max(box.getSize(new THREE.Vector3()).x, box.getSize(new THREE.Vector3()).z, 80);
-          const grid = new THREE.GridHelper(Math.ceil((span * 1.6) / 10) * 10, 16, 0x334155, 0x1e293b);
+          const grid = new THREE.GridHelper(
+            Math.ceil((span * 1.6) / 10) * 10,
+            16,
+            config.gridColor1 ?? 0x334155,
+            config.gridColor2 ?? 0x1e293b
+          );
           grid.position.y = -0.2;
           scene.add(grid);
           fitCamera('iso');

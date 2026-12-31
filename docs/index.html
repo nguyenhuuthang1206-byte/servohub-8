@@ -2,14 +2,60 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ServoHub-8: 8-channel servo controller with current limit and IMU</title><meta name="description" content="A controller for small robots: it drives eight hobby servos from a 2S or 3S battery, watches the total servo current and tilt, and cuts the servo signals on a stall or when the E-STOP button is pressed."><style>:root{--bg:#f6f3ee;--ink:#25211d;--mut:#6b635a;--line:#ddd5ca;--acc:#a8481f;--card:#fffdf9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
 main{max-width:1040px;margin:0 auto;padding:40px 22px 72px}h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:0 0 10px;letter-spacing:-.02em}h2{font-size:24px;margin:52px 0 14px}.lead{font-size:20px;max-width:44em;margin:0 0 26px;color:var(--mut)}
 img{width:100%;height:auto;display:block;border-radius:6px}figure{margin:0}figcaption{font-size:14px;color:var(--mut);margin-top:8px}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:600;white-space:nowrap}
-.wrap{overflow-x:auto}.status{border-left:4px solid var(--acc);background:var(--card);padding:14px 18px;margin:28px 0}a{color:var(--acc)}li{margin:6px 0}@media(max-width:600px){td:first-child{white-space:normal}}</style></head><body><main>
+.wrap{overflow-x:auto}.status{border-left:4px solid var(--acc);background:var(--card);padding:14px 18px;margin:28px 0}a{color:var(--acc)}li{margin:6px 0}
+.cad-box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin:24px 0}
+.cad-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.cad-btns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cad-btn{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:4px 10px;font-size:13px;cursor:pointer}
+.cad-btn:hover,.cad-btn.active{border-color:var(--acc);color:var(--acc)}
+.cad-stage{width:100%;height:390px;border-radius:6px;border:1px solid var(--line);overflow:hidden;background:#ede7dd}
+.cad-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:13px;color:var(--mut)}
+.cad-legend{display:flex;flex-wrap:wrap;gap:10px}
+.cad-chip{display:inline-flex;align-items:center;gap:5px}
+.cad-chip i{width:10px;height:10px;border-radius:2px;display:inline-block}
+@media(max-width:600px){td:first-child{white-space:normal}}</style></head><body><main>
 <h1>ServoHub-8</h1><p class="lead">A controller for small robots: it drives eight hobby servos from a 2S or 3S battery, watches the total servo current and tilt, and cuts the servo signals on a stall or when the E-STOP button is pressed.</p>
 <figure><img src="img/cover.jpg" width="1400" height="1000" alt="ServoHub-8 circuit board in front of its printed case"><figcaption>Rev 1.1, rendered from the KiCad and CAD files.</figcaption></figure>
 <p class="status">Rev 1.1 is a checked design, not a tested product. No board has been built yet. Order a small batch first and bring it up with a current-limited supply.</p>
 <h2>Specification</h2><div class="wrap"><table><tr><td>Input</td><td>2S or 3S LiPo, 6 to 12.6 V</td><td>3 A fuse and SMBJ15A clamp</td></tr><tr><td>Servo supply</td><td>TPS54302 buck, 5.08 V, 3 A maximum</td><td>10 uH / 4.6 A inductor, 330 uF bulk capacitor</td></tr><tr><td>Controller</td><td>ESP32-C3-WROOM-02</td><td>USB serial for commands and telemetry</td></tr><tr><td>Servo outputs</td><td>PCA9685 at 0x40, 8 channels, 220 Ohm series resistors</td><td>Outputs are off during power-up</td></tr><tr><td>Current sense</td><td>INA219 at 0x41, 20 mOhm shunt</td><td>Read every 2 ms; three readings above 2.6 A switch the signals off</td></tr><tr><td>Tilt</td><td>MPU-6050 at 0x68</td><td>Pitch and roll from a complementary filter</td></tr><tr><td>E-STOP</td><td>Push button wired to the PCA9685 output-enable line</td><td>Overrides the controller in hardware while pressed, then firmware latches the fault</td></tr><tr><td>Board</td><td>80 x 52 mm, 2 layers, 1.6 mm, 1 oz</td><td>62 parts</td></tr><tr><td>Case</td><td>85.0 x 57.0 x 22.1 mm</td><td>3D printed, M3 inserts</td></tr></table></div>
 <h2>How it behaves</h2><ul><li>The current limit runs in firmware. The E-STOP button acts in hardware.</li><li>Switching the PCA9685 off stops the servo signals. It does not remove 5 V from the servos.</li><li>The board can be programmed from USB alone. USB does not feed the servo rail.</li><li>3 A is shared by all eight servos. It suits micro servos, not large ones stalling together.</li></ul>
 <h2>Build</h2><ol><li>Solder the board (all SMD parts are on the top side), then the screw terminal and the eight servo headers.</li><li>Press four M3 x 6 mm heat-set inserts (4.0 mm hole) into the base.</li><li>Drop the printed E-STOP plunger into the lid from the inside.</li><li>Close the lid with four M3 x 12 screws. Four ears take M3 screws on the robot.</li></ol><figure><img src="img/exploded.jpg" width="1200" height="857" loading="lazy" alt="Exploded view of case and board"><figcaption>Base, board and lid.</figcaption></figure>
+<h2>Interactive 3D case</h2>
+<div class="cad-box" id="cad-viewer">
+  <div class="cad-bar">
+    <span style="font-size:14px;color:var(--mut);">Drag to orbit, scroll to zoom, or slide to separate base, PCB, lid and E-STOP plunger.</span>
+    <div class="cad-btns">
+      <label style="font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px;">Explode <strong class="cad-explode-val" style="color:var(--acc);">0%</strong>
+        <input class="cad-explode" type="range" min="0" max="100" value="0" style="width:100px;accent-color:var(--acc);">
+      </label>
+      <button class="cad-btn" data-cad-act="iso">Iso</button>
+      <button class="cad-btn" data-cad-act="top">Top</button>
+      <button class="cad-btn" data-cad-act="front">Front</button>
+      <button class="cad-btn" data-cad-act="wire">Wireframe</button>
+      <button class="cad-btn active" data-cad-act="spin">Auto-Spin</button>
+    </div>
+  </div>
+  <div class="cad-stage"></div>
+  <div class="cad-foot"><div class="cad-legend"></div><span class="cad-status">Loading Rev 1.1 STL files...</span></div>
+</div>
 <h2>Board</h2><figure><img src="img/pcb_top.png" width="1500" height="950" loading="lazy" alt="Top copper and silkscreen"><figcaption>Top side without the surface-mount parts.</figcaption></figure>
 <h2>What was checked</h2><ul><li>KiCad 10 electrical rules: 0 errors. Design rules: 0 errors, 0 unconnected, 0 schematic mismatches. The remaining warnings are silkscreen only.</li><li>Every IC pin number and pin name comes from the KiCad library or the datasheet, and was listed from the finished board and read through once more.</li><li>The case was checked against the 3D board with its components: no collisions (121 bodies).</li><li>The firmware compiles with PlatformIO for the module on the board. It has not run on hardware yet.</li></ul>
 <h2>Files</h2><p><a href="https://github.com/nguyenhuuthang1206-byte/servohub-8">Source on GitHub</a>, <a href="ServoHub-8_schematic.pdf">schematic</a>, <a href="ServoHub-8_assembly.pdf">assembly drawing</a>, <a href="https://github.com/nguyenhuuthang1206-byte/servohub-8/raw/main/hardware/ServoHub-8_Gerbers.zip">Gerber files</a>, <a href="https://github.com/nguyenhuuthang1206-byte/servohub-8/blob/main/hardware/BOM.csv">parts list</a>.</p>
-<p>Hardware: CERN-OHL-S v2. Firmware and software: MIT.</p></main></body></html>
+<p>Hardware: CERN-OHL-S v2. Firmware and software: MIT.</p></main>
+<script type="module">
+import { initCadViewer } from './cad_viewer.js';
+initCadViewer('cad-viewer', {
+  bg: 0xede7dd,
+  gridColor1: 0xbcb2a4,
+  gridColor2: 0xd8cfc2,
+  parts: [
+    { name: 'Base (Rev 1.1)', url: 'models/rev11_base.stl', color: 0x3f3a34, explode: [0, 0, -14] },
+    { name: 'Lid (Rev 1.1)', url: 'models/rev11_lid.stl', color: 0x4b5563, explode: [0, 0, 18] },
+    { name: 'E-STOP Plunger', url: 'models/rev11_plunger.stl', color: 0xc2410c, explode: [0, 0, 32] },
+  ],
+  primitives: [
+    { name: 'PCB (80 x 52 mm)', type: 'box', size: [80, 52, 1.6], pos: [40, -26, 0.8], color: 0x1e6b3a, explode: [0, 0, 2] },
+  ],
+});
+</script>
+</body></html>
