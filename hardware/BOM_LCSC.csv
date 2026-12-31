@@ -1,0 +1,28 @@
+Designator,Qty,Comment,Footprint,LCSC Part #,Description
+C1,1,22uF_25V,C_1206_3216Metric,C12891,Buck Input Bulk Capacitor 22uF 25V
+C2,1,100nF,C_0603_1608Metric,C14663,TPS54302 Bootstrap Capacitor 100nF
+C3,1,47uF_16V,C_1206_3216Metric,C96123,5V Servo Rail Bulk Capacitor 47uF
+C4,1,10uF,C_0805_2012Metric,C15850,3.3V Rail Decoupling 10uF
+D1,1,LED_GREEN,LED_0603_1608Metric,C72043,System OK LED
+D2,1,LED_RED,LED_0603_1608Metric,C2286,Stall / E-Stop Fault LED
+J1,1,PWR_2S_3S_5.08,TerminalBlock_bornier-2_P5.08mm,C8465,2S-3S LiPo Battery Input 6-12.6V Screw Terminal
+J2,1,USB-C-16P,USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,USB-C Programming & Live Telemetry Port
+J3,1,SERVO_BANK_0_3,PinHeader_3x04_P2.54mm_Vertical,C124378,Servo Channels 0-3 (SIG / 5V / GND)
+J4,1,SERVO_BANK_4_7,PinHeader_3x04_P2.54mm_Vertical,C124378,Servo Channels 4-7 (SIG / 5V / GND)
+L1,1,10uH_4A,L_6.3x6.3_H3,C167220,10uH 4A Shielded Power Inductor
+R1,1,100k,R_0603_1608Metric,C25803,Buck FB Upper Resistor 100k 1% (Vout=5.01V)
+R2,1,13.5k,R_0603_1608Metric,C22802,Buck FB Lower Resistor 13.5k 1% (Vout=5.01V)
+R3,1,5.1k,R_0603_1608Metric,C23186,USB-C CC1 5.1k Pull-down
+R4,1,10k,R_0603_1608Metric,C25804,ESP32-C3 EN Pull-up 10k
+R5,1,4.7k,R_0603_1608Metric,C23162,I2C SDA 4.7k Pull-up
+R6,1,4.7k,R_0603_1608Metric,C23162,I2C SCL 4.7k Pull-up
+R7,1,1k,R_0603_1608Metric,C21190,Run LED Current Limiter
+R8,1,1k,R_0603_1608Metric,C21190,Stall Fault LED Limiter
+R_SHUNT,1,20mOhm_2W,R_2512_6332Metric,C25120,20mOhm 1% 2W High-Side Servo Current Shunt
+SW1,1,E-STOP,SW_SPST_TL3342,C318884,Hardware E-Stop / Mode Pushbutton
+U1,1,ESP32-C3-WROOM-02,ESP32-C3-WROOM-02,C2934560,ESP32-C3 RISC-V Robotics Controller (Wi-Fi/BLE)
+U2,1,TPS54302DDCR,SOT-23-6,C116592,28V 3A Synchronous Buck Converter (5.01V Servo Rail)
+U3,1,INA219AIDCNR,SOT-23-8,C87469,12-Bit I2C Servo Bus Current & Voltage Monitor
+U4,1,PCA9685PW,TSSOP-28_4.4x9.7mm_P0.65mm,C118678,16-Ch 12-Bit I2C Hardware PWM Servo Driver (OE_N E-Stop)
+U5,1,MPU6050,InvenSense_QFN-24_4x4mm_P0.5mm,C24112,6-DOF Accelerometer & Gyroscope IMU (Stabilization)
+U6,1,AP2112K-3.3,SOT-23-5,C51118,600mA Clean 3.3V Logic & IMU LDO

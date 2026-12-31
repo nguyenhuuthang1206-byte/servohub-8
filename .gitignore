@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.pio/
+.DS_Store
+hardware/erc.json
+hardware/drc.json
