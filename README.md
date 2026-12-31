@@ -1,5 +1,7 @@
 # ServoHub-8 — 8-Channel Robotics Servo Controller with INA219 Stall Cutoff & MPU6050 IMU
 
+> **Do not fabricate rev 1.0.** A pin-by-pin review on 31 Dec 2026 found that the ESP32-C3-WROOM-02 (U1), PCA9685 (U4), MPU6050 (U5) and USB-C (J2) are wired by placeholder pin numbers that do not match the datasheets (U1 has its 3V3 pin on GND). ERC and DRC pass because the symbols and footprints share the same wrong numbering. A corrected revision is in progress.
+
 ![ServoHub-8 Cover](docs/img/servohub_cover_7x5.png)
 
 **ServoHub-8** is an open-source robotics actuator hub engineered in **KiCad 10** and **FreeCAD 1.1** for quadrupeds, hexapods, and desktop robot arms. It combines an **ESP32-C3** controller, a **12-bit PCA9685** 8-channel PWM servo driver, a **TPS54302 28V→5.01V / 3A synchronous buck converter**, an **INA219 + 20 mΩ high-side current monitor** with hardware `OE_N` stall cutoff, and an onboard **MPU6050 6-DOF IMU** for body stabilization.
