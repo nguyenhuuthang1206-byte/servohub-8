@@ -30,6 +30,16 @@
     .res .lbl { font-size:0.76rem; color:var(--muted); }
     .res .val { font-size:1.12rem; font-weight:700; }
     footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--border); color:var(--muted); font-size:0.84rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    .cad-card { margin-bottom:24px; }
+    .cad-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+    .cad-btns { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .cad-btn { background:var(--card2); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:5px 10px; font-size:0.8rem; cursor:pointer; }
+    .cad-btn:hover, .cad-btn.active { border-color:var(--crimson); color:var(--crimson); }
+    .cad-stage { width:100%; height:420px; border-radius:10px; border:1px solid var(--border); overflow:hidden; background:#0b0d13; }
+    .cad-foot { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; font-size:0.8rem; color:var(--muted); }
+    .cad-legend { display:flex; flex-wrap:wrap; gap:10px; }
+    .cad-chip { display:inline-flex; align-items:center; gap:5px; }
+    .cad-chip i { width:10px; height:10px; border-radius:2px; display:inline-block; }
   </style>
 </head>
 <body>
@@ -51,6 +61,27 @@
       <div class="stat"><div class="k">FreeCAD 1.1 Fit</div><div class="v" style="color:var(--green);">0.0 mm&sup3; Collision</div></div>
     </div>
     <img class="hero" src="img/servohub_cover_7x5.png" alt="ServoHub-8 Studio Render" />
+
+    <div class="card cad-card" id="cad-viewer">
+      <div class="cad-bar">
+        <h2 style="margin:0;">Interactive 3D Robotics Enclosure (Live STL Viewer)</h2>
+        <div class="cad-btns">
+          <label style="margin:0;display:flex;align-items:center;gap:6px;font-size:0.82rem;">Explode <strong class="cad-explode-val" style="color:var(--crimson);">0%</strong>
+            <input class="cad-explode" type="range" min="0" max="100" value="0" style="width:110px;" />
+          </label>
+          <button class="cad-btn" data-cad-act="iso">Iso</button>
+          <button class="cad-btn" data-cad-act="top">Top</button>
+          <button class="cad-btn" data-cad-act="front">Front</button>
+          <button class="cad-btn" data-cad-act="wire">Wireframe</button>
+          <button class="cad-btn active" data-cad-act="spin">Auto-Spin</button>
+        </div>
+      </div>
+      <div class="cad-stage"></div>
+      <div class="cad-foot">
+        <div class="cad-legend"></div>
+        <span class="cad-status">Loading binary STL parts...</span>
+      </div>
+    </div>
     <div class="grid">
       <div class="card">
         <h2>8-Channel Servo Power &amp; Stall-Cutoff Simulator</h2>
@@ -98,6 +129,19 @@
     }
     ['sN','sI','sLim'].forEach(id=>document.getElementById(id).addEventListener('input',upd));
     upd();
+  </script>
+  <script type="module">
+    import { initCadViewer } from './cad_viewer.js';
+    initCadViewer('cad-viewer', {
+      bg: 0x0b0d13,
+      parts: [
+        { name: 'M3 Chassis Tray', url: 'models/01_chassis_tray.stl', color: 0x334155, explode: [0, 0, -14] },
+        { name: 'Protective Shroud', url: 'models/02_protective_shroud.stl', color: 0xfb7185, explode: [0, 0, 22] },
+      ],
+      primitives: [
+        { name: '2-Layer PCB (80x52mm)', type: 'box', size: [80, 52, 1.6], pos: [40, 26, 7.2], color: 0x15803d, explode: [0, 0, 4] },
+      ],
+    });
   </script>
 </body>
 </html>
