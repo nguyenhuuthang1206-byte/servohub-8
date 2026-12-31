@@ -1,28 +1,19 @@
 {
   "project": "ServoHub-8",
-  "cad_engine": "FreeCAD 1.1.4",
-  "max_interference_mm3": 0.0,
-  "collisions": [],
+  "rev": "1.1",
+  "outer_mm": [
+    85.0,
+    57.0,
+    22.1
+  ],
+  "checked_against": "hardware/ServoHub-8.step with component models",
+  "solids_checked": 121,
+  "clashes": [],
   "fit_pass": true,
-  "total_enclosure_cm3": 38.31,
-  "parts": {
-    "01_Chassis_Tray": {
-      "volume_cm3": 21.22,
-      "bbox_mm": [
-        105.0,
-        59.0,
-        11.0
-      ],
-      "valid": true
-    },
-    "02_Protective_Shroud": {
-      "volume_cm3": 17.09,
-      "bbox_mm": [
-        87.0,
-        59.0,
-        10.8
-      ],
-      "valid": true
-    }
+  "screw": "M3 x 12 socket head, seat to insert bottom 12.2 mm",
+  "volume_cm3": {
+    "Base": 15.78,
+    "Lid": 14.22,
+    "Plunger": 0.5
   }
 }

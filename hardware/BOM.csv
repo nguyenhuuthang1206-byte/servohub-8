@@ -1,0 +1,44 @@
+Item,Designator,Qty,Manufacturer Part Number,Value,Package,Description
+1,J1,1,1715721,2S-3S LiPo,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal","Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+2,F1,1,0466003.NR,3A,Fuse_1206_3216Metric,Fuse
+3,D3,1,SMBJ15A,SMBJ15A,D_SMB,Zener diode
+4,"C1,C2",2,GRM31CR61E106KA12L,10uF 25V,C_1206_3216Metric,Unpolarized capacitor
+5,"C11,C7,C10,C19,C14,C17,C12",7,GRM188R71H104KA93D,100nF 50V,C_0603_1608Metric,Unpolarized capacitor
+6,U2,1,TPS54302DDCR,TPS54302,SOT-23-6,"3A, 4.5 to 28V Input, EMI Friendly integrated switch synchronous step-down regulator, pulse-skipping, SOT-23-6"
+7,L1,1,SRN8040TA-100M,10uH 4.6A,L_Bourns_SRN8040TA,Inductor
+8,R1,1,RC0603FR-07100KL,100k,R_0603_1608Metric,Resistor
+9,R2,1,RC0603FR-0713K3L,13.3k,R_0603_1608Metric,Resistor
+10,C6,1,GRM1885C1H750JA01D,75pF 50V,C_0603_1608Metric,Unpolarized capacitor
+11,"C3,C4",2,GRM31CR61C226KE15L,22uF 16V,C_1206_3216Metric,Unpolarized capacitor
+12,R14,1,CRA2512-FZ-R020ELF,20mR 1%,R_2512_6332Metric,Resistor
+13,U3,1,INA219AIDCNR,INA219A (0x41),SOT-23-8,"Zero-Drift, Bidirectional Current/Power Monitor (0-26V) With I2C Interface, SOT-23-8"
+14,C5,1,EEE-FK1A331P,330uF 10V,CP_Elec_8x10,Polarized capacitor
+15,"D4,D5",2,B5819W-TP,B5819W,D_SOD-123,Schottky diode
+16,U6,1,AP2112K-3.3TRG1,AP2112K-3.3,SOT-23-5,"600mA low dropout linear regulator, with enable pin, 3.8V-6V input voltage range, 3.3V fixed positive output, SOT-23-5"
+17,"C8,C9,C20",3,GRM21BR61C106KE15L,10uF 16V,C_0805_2012Metric,Unpolarized capacitor
+18,J2,1,TYPE-C-31-M-12,USB-C,USB_C_Receptacle_HRO_TYPE-C-31-M-12,USB 2.0-only 16P Type-C Receptacle connector
+19,U7,1,USBLC6-2SC6,USBLC6-2SC6,SOT-23-6,"Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"
+20,"R3,R9",2,RC0603FR-075K1L,5.1k,R_0603_1608Metric,Resistor
+21,U1,1,ESP32-C3-WROOM-02-N4,ESP32-C3-WROOM-02-N4,ESP32-C3-WROOM-02,"802.11 b/g/n Wi­Fi and Bluetooth 5 module, ESP32­C3 SoC, RISC­V microprocessor, On-board antenna"
+22,"R4,R11,R12,R10",4,RC0603FR-0710KL,10k,R_0603_1608Metric,Resistor
+23,C18,1,GRM188R61E105KA12D,1uF 25V,C_0603_1608Metric,Unpolarized capacitor
+24,"R5,R6",2,RC0603FR-074K7L,4.7k,R_0603_1608Metric,Resistor
+25,SW2,1,PTS810 SJM 250 SMTR LFS,BOOT,SW_SPST_PTS810,"Push button switch, generic, two pins"
+26,SW3,1,PTS810 SJM 250 SMTR LFS,RESET,SW_SPST_PTS810,"Push button switch, generic, two pins"
+27,SW1,1,TL3342F160QG,E-STOP,SW_SPST_TL3342,"Push button switch, generic, two pins"
+28,"R13,R7,R8",3,RC0603FR-071KL,1k,R_0603_1608Metric,Resistor
+29,D1,1,150060GS75000,GREEN,LED_0603_1608Metric,Light emitting diode
+30,D2,1,150060RS75000,RED,LED_0603_1608Metric,Light emitting diode
+31,U5,1,MPU-6050,MPU-6050 (0x68),InvenSense_QFN-24_4x4mm_P0.5mm_NoMask,"InvenSense 6-Axis Motion Sensor, Gyroscope, Accelerometer, I2C"
+32,C15,1,GRM188R71H103KA01D,10nF 50V,C_0603_1608Metric,Unpolarized capacitor
+33,C16,1,GRM188R71H222KA01D,2.2nF 50V,C_0603_1608Metric,Unpolarized capacitor
+34,U4,1,"PCA9685PW,118",PCA9685PW (0x40),TSSOP-28_4.4x9.7mm_P0.65mm,16-channel 12-bit PWM Fm+ I2C-bus LED controller RGBA TSSOP
+35,"RN1,RN2",2,YC164-JR-07220RL,220R x4,R_Array_Convex_4x0603,"4 resistor network, parallel topology"
+36,J3,1,61300311121,SERVO0,PinHeader_1x03_P2.54mm_Vertical,"Generic connector, single row, 01x03, script generated"
+37,J4,1,61300311121,SERVO1,PinHeader_1x03_P2.54mm_Vertical,"Generic connector, single row, 01x03, script generated"
+38,J5,1,61300311121,SERVO2,PinHeader_1x03_P2.54mm_Vertical,"Generic connector, single row, 01x03, script generated"
+39,J6,1,61300311121,SERVO3,PinHeader_1x03_P2.54mm_Vertical,"Generic connector, single row, 01x03, script generated"
+40,J7,1,61300311121,SERVO4,PinHeader_1x03_P2.54mm_Vertical,"Generic connector, single row, 01x03, script generated"
+41,J8,1,61300311121,SERVO5,PinHeader_1x03_P2.54mm_Vertical,"Generic connector, single row, 01x03, script generated"
+42,J9,1,61300311121,SERVO6,PinHeader_1x03_P2.54mm_Vertical,"Generic connector, single row, 01x03, script generated"
+43,J10,1,61300311121,SERVO7,PinHeader_1x03_P2.54mm_Vertical,"Generic connector, single row, 01x03, script generated"

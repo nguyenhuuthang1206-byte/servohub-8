@@ -5,17 +5,17 @@
       "Application": "Pcbnew",
       "Version": "10.0.3"
     },
-    "CreationDate": "2026-12-31T11:21:07+07:00"
+    "CreationDate": "2026-12-31T13:55:19+07:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "ServoHub-8",
       "GUID": "53657276-6f48-4756-922d-382e6b696361",
-      "Revision": "rev?"
+      "Revision": "1.1"
     },
     "Size": {
-      "X": 80.15,
-      "Y": 52.15
+      "X": 80.1,
+      "Y": 52.1
     },
     "LayerNumber": 2,
     "BoardThickness": 1.6,
@@ -27,7 +27,9 @@
       "PadToPad": 0.15,
       "PadToTrack": 0.15,
       "TrackToTrack": 0.15,
-      "MinLineWidth": 0.2
+      "MinLineWidth": 0.15,
+      "TrackToRegion": 0.2,
+      "RegionToRegion": 0.2
     }
   ],
   "FilesAttributes": [
@@ -44,11 +46,6 @@
     {
       "Path": "ServoHub-8-F_Paste.gtp",
       "FileFunction": "SolderPaste,Top",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "ServoHub-8-B_Paste.gbp",
-      "FileFunction": "SolderPaste,Bot",
       "FilePolarity": "Positive"
     },
     {

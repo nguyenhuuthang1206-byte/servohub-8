@@ -1,28 +1,70 @@
-# ServoHub-8 — 8-Channel Robotics Servo Controller with INA219 Stall Cutoff & MPU6050 IMU
+# ServoHub-8: 8-channel servo controller with current limit and IMU
 
-> **Do not fabricate rev 1.0.** A pin-by-pin review on 31 Dec 2026 found that the ESP32-C3-WROOM-02 (U1), PCA9685 (U4), MPU6050 (U5) and USB-C (J2) are wired by placeholder pin numbers that do not match the datasheets (U1 has its 3V3 pin on GND). ERC and DRC pass because the symbols and footprints share the same wrong numbering. A corrected revision is in progress.
+A controller for small robots: it drives eight hobby servos from a 2S or 3S battery, watches the total servo current and tilt, and cuts the servo signals on a stall or when the E-STOP button is pressed.
 
-![ServoHub-8 Cover](docs/img/servohub_cover_7x5.png)
+![ServoHub-8 rev 1.1, rendered from the design files](docs/img/cover.jpg)
 
-**ServoHub-8** is an open-source robotics actuator hub engineered in **KiCad 10** and **FreeCAD 1.1** for quadrupeds, hexapods, and desktop robot arms. It combines an **ESP32-C3** controller, a **12-bit PCA9685** 8-channel PWM servo driver, a **TPS54302 28V→5.01V / 3A synchronous buck converter**, an **INA219 + 20 mΩ high-side current monitor** with hardware `OE_N` stall cutoff, and an onboard **MPU6050 6-DOF IMU** for body stabilization.
+*Rendered from the KiCad and CAD files.*
 
-- **Interactive Showcase & 8-Channel Servo Power / Stall Simulator:** https://nguyenhuuthang1206-byte.github.io/servohub-8/
-- **License:** CERN-OHL-S v2 (Hardware & 3D CAD) + MIT (Firmware & Python Tools)
+> **Status:** Rev 1.1 is a checked design, not a tested product. No board has been built yet. Order a small batch first and bring it up with a current-limited supply. Do not build rev 1.0; its pin assignments were wrong.
 
----
+Project page: https://nguyenhuuthang1206-byte.github.io/servohub-8/
 
-## Hardware & Mechanical Stackup
+## Specification
 
-![ServoHub-8 Exploded Assembly](docs/img/servohub_exploded.png)
+| Part | Choice | Notes |
+|---|---|---|
+| Input | 2S or 3S LiPo, 6 to 12.6 V | 3 A fuse and SMBJ15A clamp |
+| Servo supply | TPS54302 buck, 5.08 V, 3 A maximum | 10 uH / 4.6 A inductor, 330 uF bulk capacitor |
+| Controller | ESP32-C3-WROOM-02 | USB serial for commands and telemetry |
+| Servo outputs | PCA9685 at 0x40, 8 channels, 220 Ohm series resistors | Outputs are off during power-up |
+| Current sense | INA219 at 0x41, 20 mOhm shunt | Read every 2 ms; three readings above 2.6 A switch the signals off |
+| Tilt | MPU-6050 at 0x68 | Pitch and roll from a complementary filter |
+| E-STOP | Push button wired to the PCA9685 output-enable line | Overrides the controller in hardware while pressed, then firmware latches the fault |
+| Board | 80 x 52 mm, 2 layers, 1.6 mm, 1 oz | 62 parts, 0.15 mm minimum clearance |
+| Case | 85.0 x 57.0 x 22.1 mm, 3D printed | M3 inserts, M3 x 12 screws |
 
-| Subsystem | Specification | Verification |
-|-----------|---------------|--------------|
-| **Servo Power Rail** | `2S–3S LiPo (6–12.6V)` → `TPS54302DDCR` (`100k / 13.5k` = `5.01V` / `3A`, `10 µH 4A` inductor, `47 µF` bulk) | Datasheet-verified `V_ref=0.596V` divider |
-| **Hardware Stall OCP** | `INA219` + `20 mΩ 2W 2512` shunt monitors total servo bus; asserts `PCA9685 OE_N` HIGH on stall (<2 ms) | Unit test `software/servohub_sim.py` PASS |
-| **Motion & IMU** | `ESP32-C3-WROOM-02` + `PCA9685PW` (8× 3-pin servo banks `S0..S7`) + `MPU6050` 6-DOF IMU | Cubic S-curve trajectory + E-Stop button |
-| **PCB (KiCad 10)** | `80.0 × 52.0 mm`, 2-layer FR-4 1.6 mm, 1 oz Cu, 27 LCSC parts | **`0 ERC errors`**, **`0 DRC errors`**, **`0 unconnected`**, **`0 micro-segments`** |
-| **Robot Enclosure (FreeCAD 1.1)** | 2-piece chassis-mount shell (`87×59×22 mm`) + 4× external `M3` mounting ears + 4× `M3` brass inserts | **`0.0 mm³` boolean interference** (`fit_report.json`) |
+## How it behaves
 
-## Validation Status
-- **Verified:** KiCad 10 ERC (0 errors) & DRC (0 errors, 0 unconnected), `pcb_audit.py` (0 micro-segments), FreeCAD 1.1 3-body boolean fit check (`0.0 mm³` collision), LCSC BOM & CPL generation, and Python kinematics/stall-cutoff unit tests.
-- **Next Milestone:** Physical PCB fabrication, SMD assembly, 3D print of the M3 chassis shell, and 8-servo stall-load bench testing.
+- The current limit runs in firmware. The E-STOP button acts in hardware.
+- Switching the PCA9685 off stops the servo signals. It does not remove 5 V from the servos.
+- The board can be programmed from USB alone. USB does not feed the servo rail.
+- 3 A is shared by all eight servos. It suits micro servos, not large ones stalling together.
+
+## Build
+
+1. Solder the board (all SMD parts are on the top side), then the screw terminal and the eight servo headers.
+2. Press four M3 x 6 mm heat-set inserts (4.0 mm hole) into the base.
+3. Drop the printed E-STOP plunger into the lid from the inside.
+4. Close the lid with four M3 x 12 screws. Four ears take M3 screws on the robot.
+
+Check part availability before ordering. Component substitutions need the same footprint and ratings.
+
+![Exploded view](docs/img/exploded.jpg)
+
+## What was checked
+
+- KiCad 10 electrical rules: 0 errors. Design rules: 0 errors, 0 unconnected, 0 schematic mismatches. The remaining warnings are silkscreen only.
+- Every IC pin number and pin name comes from the KiCad library or the datasheet, and was listed from the finished board and read through once more.
+- The case was checked against the 3D board with its components: no collisions (121 bodies).
+- The firmware compiles with PlatformIO for the module on the board. It has not run on hardware yet.
+
+## Changes from rev 1.0
+
+- ESP32-C3, PCA9685, MPU-6050 and USB-C pins now follow the datasheets. In rev 1.0 they did not.
+- INA219 moved to address 0x41. In rev 1.0 it shared 0x40 with the PCA9685.
+- TPS54302 enable pin left open. Rev 1.0 tied it to the battery, above its 7 V limit.
+- The logic supply can now run from the battery or from USB.
+- Firmware reads the real sensors. The rev 1.0 firmware used fixed numbers.
+
+## Files
+
+- `hardware/` KiCad 10 project, Gerber and drill zip, BOM with manufacturer part numbers, placement file, STEP
+- `firmware/` PlatformIO project
+- `mechanical/` Case as STEP and STL, and the FreeCAD script `build_case.py`
+- `docs/` Schematic and assembly drawing as PDF
+- `software/` PC-side Python tools and tests
+
+## License
+
+Hardware and case: CERN-OHL-S v2. Firmware and software: MIT.

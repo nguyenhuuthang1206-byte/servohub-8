@@ -4,3 +4,6 @@ __pycache__/
 .DS_Store
 hardware/erc.json
 hardware/drc.json
+pcbway_upload*/
+*.kicad_prl
+fp-info-cache
